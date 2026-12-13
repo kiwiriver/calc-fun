@@ -25,3 +25,54 @@ const W=[
 {prompt:"As x approaches 1 on y = 2x + 1, which planet represents the limit point?",hint:"The nearby output approaches 3.",points:[[1,-1],[1,3],[0,1],[-1,-1]],answer:1,curve:"2*x+1"},
 {prompt:"The King's final route follows y = x² - 1. Find the planet where x = -2.",hint:"Square -2, then subtract 1.",points:[[-2,-3],[2,3],[-2,3],[0,-1]],answer:2,curve:"x*x-1"}]}
 ];
+
+/* Generate fresh problems from mathematical rules, not from a fixed question bank. */
+function generateMissions(world, rng=Math.random){
+  const pick=a=>a[Math.floor(rng()*a.length)], ints=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i), nz=[-3,-2,-1,1,2,3], round=x=>Math.round(x*100)/100;
+  const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+  const grid=ints(-4,4).flatMap(x=>ints(-4,4).map(y=>[x,y]));
+  const same=(a,b)=>a[0]===b[0]&&a[1]===b[1];
+  const fmt=p=>"("+p.join(", ")+")";
+  const linear=(a,b)=>"y = "+(a===1?"x":a===-1?"−x":a+"x")+(b>0?" + "+b:b<0?" − "+(-b):"");
+  const shift=b=>b>0?" + "+b:b<0?" − "+(-b):"";
+  function make(prompt,hint,target,correct,extra={},pool=grid){
+    // Separate planet centers by at least 44 screen units; avoid the launch marker.
+    const far=(a,b)=>Math.hypot(45*(a[0]-b[0]),34*(a[1]-b[1]))>=45;
+    const points=[target];
+    for(const p of shuffle(pool)){
+      if(!correct(p)&&points.every(t=>far(p,t))&&(!extra.anchor||far(p,extra.anchor)))points.push(p);
+      if(points.length===4)break;
+    }
+    if(points.length!==4)throw Error("Insufficient distinct planets: "+prompt);
+    const options=shuffle(points);
+    return {prompt,hint,points:options,answer:options.findIndex(p=>same(p,target)),...extra};
+  }
+  const coord=()=>{const t=[pick(nz),pick(nz)];return make("Land at "+fmt(t)+".","Read x first, then y. Negative means left or down.",t,p=>same(p,t));};
+  const axis=()=>{const a=pick(["x","y"]),k=a==="x"?1:0,t=a==="x"?[pick(nz),0]:[0,pick(nz)];return make("Find the planet on the "+a+"-axis.","The "+(a==="x"?"y":"x")+" coordinate must be zero.",t,p=>p[k]===0);};
+  const output=(a,b)=>{const f=x=>a*x+b,x=pick(nz.filter(x=>Math.abs(f(x))<=4)),t=[x,f(x)];return make("For "+linear(a,b)+", find the output planet when x = "+x+".","Multiply "+x+" by "+a+", then add "+b+".",t,p=>same(p,t),{curve:f},grid.filter(p=>p[0]===x).concat(grid));};
+  const onLine=()=>{const a=pick([-2,-1,1,2]),b=pick(ints(-2,2)),f=x=>a*x+b,t=pick(grid.filter(p=>p[1]===f(p[0])));return make("Which planet lies on "+linear(a,b)+"?","Substitute each x into the rule and compare y.",t,p=>p[1]===f(p[0]),{curve:f});};
+  const square=()=>{const b=pick(ints(-2,0)),x=pick([-2,-1,1,2]),f=x=>x*x+b,t=[x,f(x)];return make("For y = x²"+shift(b)+", find the planet when x = "+x+".","Square "+x+" first, then add "+b+".",t,p=>same(p,t),{curve:f});};
+  const slope=()=>{const a=pick([-2,-1,1,2]),anchor=[0,pick(ints(-1,1))],f=x=>anchor[1]+a*x,t=pick(grid.filter(p=>Math.abs(p[0])>=1&&p[1]===f(p[0])));return make("Launch from "+fmt(anchor)+". Choose a destination with slope "+a+".","Rise divided by run must equal "+a+".",t,p=>p[1]===f(p[0]),{anchor,slope:a});};
+  const intercept=()=>{const a=pick([-2,-1,1,2]),b=pick(nz),t=[0,b];return make("Choose the y-intercept of "+linear(a,b)+".","The y-intercept has x = 0.",t,p=>same(p,t),{curve:x=>a*x+b});};
+  const orbitPoints=[0,45,90,135,180,225,270,315].map(a=>[round(4*Math.cos(a*Math.PI/180)),round(4*Math.sin(a*Math.PI/180))]);
+  const angle=()=>{const a=pick([0,45,90,135,180,225,270,315]),t=orbitPoints[a/45];return make("Find the planet at "+a+"° counterclockwise from the positive x-axis.","Start on the positive x-axis and turn counterclockwise.",t,p=>same(p,t),{orbit:true},orbitPoints);};
+  const trig=()=>{const kind=pick(["sine","cosine"]),k=kind==="sine"?1:0,v=pick([-1,1]),t=orbitPoints.find(p=>p[k]===4*v);return make("Choose the planet where "+kind+" is "+v+".",kind==="sine"?"Sine is y divided by the orbit radius.":"Cosine is x divided by the orbit radius.",t,p=>p[k]===4*v,{orbit:true},orbitPoints);};
+  const quadrant=()=>{const n=pick([1,2,3,4]),t=orbitPoints[[1,3,5,7][n-1]],correct=p=>p[0]*t[0]>0&&p[1]*t[1]>0;return make("Choose the planet in quadrant "+["I","II","III","IV"][n-1]+".","Quadrants run counterclockwise from the upper right.",t,correct,{orbit:true},orbitPoints);};
+  const vertex=()=>{const h=pick(ints(-2,2)),b=pick(ints(-3,1)),t=[h,b],f=x=>(x-h)**2+b;return make("Find the vertex of y = (x"+shift(-h)+")²"+shift(b)+".","The parabola reaches its minimum at x = "+h+".",t,p=>same(p,t),{curve:f});};
+  const cubic=()=>{const x=pick([-1,1]),b=pick(ints(-2,2)),f=x=>x*x*x+b,t=[x,f(x)];return make("For y = x³"+shift(b)+", find the planet when x = "+x+".","Cube "+x+", then add "+b+".",t,p=>same(p,t),{curve:f});};
+  const root=()=>{const k=pick([1,2]),t=[pick([-k,k]),0];return make("Which planet is a root of y = x² − "+k*k+"?","A root has y = 0 and satisfies the rule.",t,p=>p[1]===0&&p[0]*p[0]===k*k,{curve:x=>x*x-k*k});};
+  const near=()=>{const x=pick(nz),t=[x+pick([-.2,.2]),pick([-2,0,2])];return make("Which planet has an x-coordinate closest to "+x+"?","Compare horizontal distance to x = "+x+".",t,p=>Math.abs(p[0]-x)<=Math.abs(t[0]-x)+1e-8);};
+  const limit=()=>{const a=pick([-2,-1,1,2]),b=pick(ints(-2,2)),f=x=>a*x+b,x=pick(nz.filter(x=>Math.abs(f(x))<=4)),t=[x,f(x)];return make("As x approaches "+x+" on "+linear(a,b)+", choose the limit point.","The output approaches "+a+" × "+x+" + "+b+".",t,p=>same(p,t),{curve:f});};
+  return [[coord,coord,axis],[()=>output(pick([-2,-1,1,2]),pick(ints(-2,2))),square,onLine],[slope,slope,intercept],[angle,trig,quadrant],[vertex,cubic,root],[near,limit,square]][world].map(fn=>fn());
+}
+function freshMissions(world, previous="", rng=Math.random){
+  let missions,signature;
+  // Avoid immediately repeating a complete set, even after a browser refresh.
+  for(let i=0;i<12;i++){
+    missions=generateMissions(world,rng);
+    signature=JSON.stringify(missions);
+    if(signature!==previous)return {missions,signature};
+  }
+  return {missions,signature};
+}
+if(typeof module!=="undefined")module.exports={generateMissions,freshMissions};

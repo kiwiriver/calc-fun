@@ -26,3 +26,7 @@ Function curves and slope guide lines are hidden at the start of each mission. P
 
 ### Time Warp
 Use Activate Time Warp (+60s) as often as needed during a world. Each press extends the speed bonus thresholds by 60 seconds; assisted speed XP is capped at 75. The actual flight time remains visible. Regular XP, coins and character rewards are unchanged. The extra time resets on the next world attempt and cannot be added after finishing.
+
+## Fresh missions on every attempt
+All six worlds generate new numbers, equations, coordinates, and shuffled planet positions when entered, replayed, refreshed or restarted via New mission set. The three mission types per world and difficulty stay consistent. Restart resets flight time and Time Warp, but preserves earned XP, coins, best speed bonuses and collectible characters. Replaying does not duplicate permanent rewards.
+Run `node tests/missions.test.cjs` for randomized generation checks.
