@@ -22,4 +22,7 @@ Progress is stored in the current browser's localStorage; no login or server is 
 Each world is one timed game (three missions). The clock starts on entering the world and stops when the final correct answer is selected. Speed XP: up to 60 seconds = 100; up to 90 = 75; up to 120 = 50; up to 180 = 25; over 180 = 0. Normal XP, coins and character unlocks are unchanged. Replays can improve the stored best speed bonus; only the difference is added to total XP. No hard deadline.
 
 ## Optional graph guides
-Function curves and slope guide lines are hidden at the start of each mission. Players can toggle Show guide line for help; the line is revealed after a correct answer. Each new mission starts with its guide hidden. Guide use does not reduce XP.
+Function curves and slope guide lines are hidden at the start of each mission. Players can activate the Guide Laser for help; the line is revealed after a correct answer. Each new mission starts with its guide hidden. Guide use does not reduce XP.
+
+### Extra time
+Use Add 1 minute as often as needed during a world. Each press extends the speed bonus thresholds by 60 seconds; assisted speed XP is capped at 75. The actual flight time remains visible. Regular XP, coins and character rewards are unchanged. The extra time resets on the next world attempt and cannot be added after finishing.

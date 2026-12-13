@@ -2,3 +2,5 @@
 .world-clock{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px;padding:12px 16px;background:#11182f;border:2px solid #52618a;border-radius:16px;margin:12px 0;color:#fff5df}.world-clock time{font-size:24px;font-weight:900;font-variant-numeric:tabular-nums;color:#ffd052;margin-left:6px}.world-clock strong{color:#a8dc65;margin-left:auto}.world-clock[data-tier=mid] strong{color:#ffd052}.world-clock[data-tier=slow] strong{color:#bbc8e8}.world-clock small{flex-basis:100%;color:#bbc8e8;font-size:12px}
 
 #guide-toggle[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+
+.world-clock .time-budget{color:var(--muted);font-size:14px}.world-clock #add-minute{font-size:14px;padding:7px 12px;border-color:#78c7f2}.guide-laser{stroke:#78e7ff;stroke-width:3;stroke-dasharray:none;filter:drop-shadow(0 0 4px #42d9ff)}#guide-toggle[aria-pressed="true"]{border-color:#78e7ff;color:#78e7ff}

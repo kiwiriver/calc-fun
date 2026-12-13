@@ -5,4 +5,11 @@ const context=vm.createContext({document:{querySelector:()=>({}),getElementById:
 vm.runInContext(source.replace(/window\.addEventListener\("hashchange",route\);stats\(\);route\(\);\s*$/,""),context);
 for(const [s,xp] of [[0,100],[60,100],[60.01,75],[90,75],[90.01,50],[120,50],[120.01,25],[180,25],[180.01,0]])assert.equal(vm.runInContext("speedBonus("+s+")",context),xp);
 assert.equal(vm.runInContext("timeLabel(65.9)",context),"1:05");
-console.log("Timer scoring boundary tests passed");
+for(const [s,m,xp] of [[60,0,100],[61,1,75],[120,1,75],[121,1,75],[151,1,50],[181,1,25],[241,1,0],[181,2,75]])assert.equal(vm.runInContext("speedBonus("+s+","+m+")",context),xp);
+vm.runInContext("beginClock();addMinute();addMinute()",context);
+assert.equal(vm.runInContext("extraMinutes",context),2);
+vm.runInContext("finishClock();addMinute()",context);
+assert.equal(vm.runInContext("extraMinutes",context),2);
+vm.runInContext("beginClock()",context);
+assert.equal(vm.runInContext("extraMinutes",context),0);
+console.log("Timer scoring and extra-time tests passed");
