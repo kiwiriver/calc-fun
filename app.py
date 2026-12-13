@@ -146,21 +146,24 @@ with tabs[5]:
 
     if ("quiz_set" not in st.session_state
             or st.session_state.get("quiz_set_level") != level
+            or st.session_state.get("quiz_set_count") != count
             or refresh):
-        st.session_state.quiz_set = random.sample(question_bank[level], k=min(count, len(question_bank[level])))
+        sampled = random.sample(question_bank[level], k=min(count, len(question_bank[level])))
+        randomized = []
+        for question, options, correct, explanation in sampled:
+            shuffled_options = options.copy()
+            random.shuffle(shuffled_options)
+            randomized.append((question, shuffled_options, correct, explanation))
+        st.session_state.quiz_set = randomized
         st.session_state.quiz_set_level = level
+        st.session_state.quiz_set_count = count
         st.session_state.pop("quiz_submitted", None)
 
     selected_questions = st.session_state.quiz_set
     with st.form("level_quiz"):
         chosen = []
         for i, (question, options, correct, explanation) in enumerate(selected_questions):
-            shuffled_options = st.session_state.get(f"quiz_options_{level}_{i}")
-            if shuffled_options is None or refresh:
-                shuffled_options = options.copy()
-                random.shuffle(shuffled_options)
-                st.session_state[f"quiz_options_{level}_{i}"] = shuffled_options
-            chosen.append(st.radio(f"{i + 1}. {question}", shuffled_options, key=f"level_answer_{i}"))
+            chosen.append(st.radio(f"{i + 1}. {question}", options, key=f"level_answer_{i}"))
         submitted = st.form_submit_button("Check my level 🎉")
 
     if submitted:
