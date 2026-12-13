@@ -36,3 +36,9 @@ The six original worlds plus 15 derivative, 13 integral and 9 advanced BC worlds
 
 ## Universe map draft
 The home page shows four clickable galaxies with one orbiting moon per world. Gold-ringed moons are completed, bright outlined moons are started, and muted moons are unexplored. Galaxy pages retain sequential world unlocking; all four galaxy entry points remain available. Started worlds are persisted independently of solved missions, and older saves infer exploration from existing solved missions. No score or collection data is reset.
+
+## Versions
+- `v1`: original 43-game layout, before the interactive galaxy map.
+- `v2`: interactive universe landing page and persistent exploration states.
+- `cartoon-quest`: current game development/publishing branch.
+Version branches are preserved snapshots; use them to recover older layouts without resetting browser progress.
