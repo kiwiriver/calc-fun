@@ -24,7 +24,7 @@ function calculusMissions(index,rng=Math.random){
   case 2:return n("A rocket travels s(t) = "+a+"t² + "+b+"t. Find its velocity at t = "+t+".",2*a*t+b,"Velocity is ds/dt.");
   case 3:return q("Differentiate "+pow(a,p)+".",pow(a*p,p-1),[pow(a,p-1),pow(a*p,p),pow(a,p+1)],"Multiply by the exponent, then subtract one from it.");
   case 4:return q("Differentiate x²(x + "+b+").","3x² + "+2*b+"x",["2x² + "+b+"x","3x² + "+b+"x","2x"],"Use (uv)' = u'v + uv'.");
-  case 5:return q("Differentiate x/(x + "+b+").",b+"/(x + "+b+")²",["1/(x + "+b+")²","−"+b+"/(x + "+b+")²","1/(x + "+b+")"],"Use (u'v − uv')/v².",{plot:null});
+  case 5:return q("Differentiate x/(x + "+b+").",b+"/(x + "+b+")²",["1/(x + "+b+")²","−"+b+"/(x + "+b+")²","1/(x + "+b+")","0"],"Use (u'v − uv')/v².",{plot:null});
   case 6:return q("Differentiate ("+a+"x + "+b+")³.",3*a+"("+a+"x + "+b+")²",["3("+a+"x + "+b+")²",a+"("+a+"x + "+b+")²",3*a+"("+a+"x + "+b+")³"],"Differentiate outside, then multiply by the inside derivative.");
   case 7:return j%2===0?q("Differentiate sin("+a+"x).",a+"cos("+a+"x)",["cos("+a+"x)","−"+a+"cos("+a+"x)",a+"sin("+a+"x)"],"Apply the chain rule to sine."):q("Differentiate cos("+a+"x).","−"+a+"sin("+a+"x)",[a+"sin("+a+"x)","−sin("+a+"x)",a+"cos("+a+"x)"],"The derivative of cosine is negative sine.");
   case 8:return j%2===0?q("Differentiate e^("+a+"x).",a+"e^("+a+"x)",["e^("+a+"x)",a+"x e^("+a+"x)","e^x"],"Multiply the exponential by its exponent's derivative."):q("Differentiate ln(x + "+b+").","1/(x + "+b+")",["ln(x + "+b+")","1/x","x + "+b],"For ln(u), use u'/u.");
@@ -53,8 +53,8 @@ function calculusMissions(index,rng=Math.random){
   case 31:return n("For x(t) = t², y(t) = "+a+"t² + "+b+"t, find dy/dx at t = 1.",a+b/2,"Divide dy/dt by dx/dt.");
   case 32:return n("A polar circle has r = "+a+". Find its area divided by π.",a*a,"Integrate r²/2 from 0 to 2π.");
   case 33:return n("Find lim as n → ∞ of ("+a+"n + "+b+")/("+c+"n + 1).",a/c,"Divide top and bottom by n; round to four decimals if needed.");
-  case 34:return j%2===0?q("Does Σ 1/n^"+p+" from n = 1 to ∞ converge?","Converges (p > 1)",["Diverges (p > 1)","Diverges by the term test","Oscillates"],"A p-series converges when p > 1."):q("Find the sum Σ ("+frac(1,a)+")^n from n = 0 to ∞.",frac(a,a-1),[frac(1,a),String(a),"0"],"Use the geometric sum 1/(1 − r).");
-  case 35:return q("Find the x² coefficient in the Maclaurin series of e^("+a+"x).",frac(a*a,2),[String(a*a),String(a),frac(a,2),"1"],"The coefficient is f''(0)/2!.");
+  case 34:return j%2===0?q("Does Σ 1/n^"+p+" from n = 1 to ∞ converge?","Converges (p > 1)",["Diverges (p > 1)","Diverges by the term test","Oscillates"],"A p-series converges when p > 1."):q("Find the sum Σ ("+frac(1,a)+")^n from n = 0 to ∞.",frac(a,a-1),[frac(1,a),String(a),"0","Diverges"],"Use the geometric sum 1/(1 − r).");
+  case 35:return q("Find the x² coefficient in the Maclaurin series of e^("+a+"x).",frac(a*a,2),[String(a*a),String(a),frac(a,2),"1","0"],"The coefficient is f''(0)/2!.");
   case 36:return one(pick([1,6,17,19,28,31,34,35]),j);
   default:throw Error("Unknown calculus game "+k);
  }}
