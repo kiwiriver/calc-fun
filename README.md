@@ -17,3 +17,6 @@ In GitHub Settings → Pages, choose Deploy from a branch, select cartoon-quest 
 - app.py: original Streamlit demo
 
 Progress is stored in the current browser's localStorage; no login or server is used. Replaying missions does not duplicate rewards.
+
+## Flight time bonus
+Each world is one timed game (three missions). The clock starts on entering the world and stops when the final correct answer is selected. Speed XP: up to 60 seconds = 100; up to 90 = 75; up to 120 = 50; up to 180 = 25; over 180 = 0. Normal XP, coins and character unlocks are unchanged. Replays can improve the stored best speed bonus; only the difference is added to total XP. No hard deadline.
