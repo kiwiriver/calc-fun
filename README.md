@@ -1,6 +1,6 @@
-# Calc-Fun: The Mathematical Universe
+# Star Odyssey: The Mathematical Universe
 
-A browser-first math adventure featuring six worlds, 18 clickable-planet missions, collectible characters inspired by Daniel's drawings, XP, coins and saved local progress.
+A browser-first math adventure featuring 43 worlds, 129 missions, four galaxies and Star Buddies inspired by Daniel's drawings. Explore new worlds, discover mathematics and meet Star Buddies. XP, coins and friendship progress are saved locally.
 
 ## Play locally
 Run `python -m http.server 8000` from the repository root, then open http://localhost:8000. No packages or backend required. Click or tap planets directly, or use Tab and Enter.
@@ -28,7 +28,7 @@ Function curves and slope guide lines are hidden at the start of each mission. P
 Use Activate Time Warp (+60s) as often as needed during a world. Each press extends the speed bonus thresholds by 60 seconds; assisted speed XP is capped at 75. The actual flight time remains visible. Regular XP, coins and character rewards are unchanged. The extra time resets on the next world attempt and cannot be added after finishing.
 
 ## Fresh missions on every attempt
-All six worlds generate new numbers, equations, coordinates, and shuffled planet positions when entered, replayed, refreshed or restarted via New mission set. The three mission types per world and difficulty stay consistent. Restart resets flight time and Time Warp, but preserves earned XP, coins, best speed bonuses and collectible characters. Replaying does not duplicate permanent rewards.
+All 43 worlds generate new numbers, equations, coordinates, and shuffled planet positions when entered, replayed, refreshed or restarted via New mission set. The three mission types per world and difficulty stay consistent. Restart resets flight time and Time Warp, but preserves earned XP, coins, best speed bonuses and collectible characters. Replaying does not duplicate permanent rewards.
 Run `node tests/missions.test.cjs` for randomized generation checks.
 
 ## Four galaxies / 43 games
@@ -40,5 +40,9 @@ The home page shows four clickable galaxies with one orbiting moon per world. Go
 ## Versions
 - `v1`: original 43-game layout, before the interactive galaxy map.
 - `v2`: interactive universe landing page and persistent exploration states.
+- `v3`: Star Odyssey branding and Star Buddies friendship experience.
 - `cartoon-quest`: current game development/publishing branch.
 Version branches are preserved snapshots; use them to recover older layouts without resetting browser progress.
+
+## Star Buddies
+Complete three missions on a world to make a Star Buddy. Unmet buddies remain grayscale, in-progress worlds show a getting-to-know-you status, and completed buddies appear in full color. Previously completed characters automatically count as Star Buddies; the localStorage key, scores, and world IDs are unchanged. The historical #collection route is retained for existing links. Detailed original illustrations can replace temporary artwork later.
