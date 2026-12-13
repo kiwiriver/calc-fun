@@ -30,3 +30,6 @@ Use Activate Time Warp (+60s) as often as needed during a world. Each press exte
 ## Fresh missions on every attempt
 All six worlds generate new numbers, equations, coordinates, and shuffled planet positions when entered, replayed, refreshed or restarted via New mission set. The three mission types per world and difficulty stay consistent. Restart resets flight time and Time Warp, but preserves earned XP, coins, best speed bonuses and collectible characters. Replaying does not duplicate permanent rewards.
 Run `node tests/missions.test.cjs` for randomized generation checks.
+
+## Four galaxies / 43 games
+The six original worlds plus 15 derivative, 13 integral and 9 advanced BC worlds each offer three procedural challenges (129 total per full journey). Galaxy entry worlds are accessible independently, with sequential progression within each galaxy. Calculus uses selectable answer planets, with graphs for selected limit, tangent, curvature and area questions. New guardians are temporary vector badges until original detailed artwork is supplied. Time Warp, hints, Guide Laser, restart and permanent rewards carry over. Run `node tests/calculus.test.cjs` to check generation.
