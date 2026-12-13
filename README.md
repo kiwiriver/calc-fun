@@ -24,5 +24,5 @@ Each world is one timed game (three missions). The clock starts on entering the 
 ## Optional graph guides
 Function curves and slope guide lines are hidden at the start of each mission. Players can activate the Guide Laser for help; the line is revealed after a correct answer. Each new mission starts with its guide hidden. Guide use does not reduce XP.
 
-### Extra time
-Use Add 1 minute as often as needed during a world. Each press extends the speed bonus thresholds by 60 seconds; assisted speed XP is capped at 75. The actual flight time remains visible. Regular XP, coins and character rewards are unchanged. The extra time resets on the next world attempt and cannot be added after finishing.
+### Time Warp
+Use Activate Time Warp (+60s) as often as needed during a world. Each press extends the speed bonus thresholds by 60 seconds; assisted speed XP is capped at 75. The actual flight time remains visible. Regular XP, coins and character rewards are unchanged. The extra time resets on the next world attempt and cannot be added after finishing.

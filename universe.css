@@ -4,3 +4,5 @@
 #guide-toggle[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
 
 .world-clock .time-budget{color:var(--muted);font-size:14px}.world-clock #add-minute{font-size:14px;padding:7px 12px;border-color:#78c7f2}.guide-laser{stroke:#78e7ff;stroke-width:3;stroke-dasharray:none;filter:drop-shadow(0 0 4px #42d9ff)}#guide-toggle[aria-pressed="true"]{border-color:#78e7ff;color:#78e7ff}
+
+.world-clock #add-minute{background:#38265d;color:#e4d2ff;border-color:#a68bfa}.warp-message{color:#d9bcff;font-size:14px;flex-basis:100%}.warp-message:empty{display:none}.world-clock.warping{animation:time-warp .65s ease-out}@keyframes time-warp{0%{box-shadow:0 0 0 0 #a68bfa}40%{box-shadow:0 0 24px 5px #a68bfa}100%{box-shadow:none}}@media(prefers-reduced-motion:reduce){.world-clock.warping{animation:none}}
