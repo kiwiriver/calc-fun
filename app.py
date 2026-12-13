@@ -1,6 +1,7 @@
 import streamlit as st
 import numpy as np
 import plotly.graph_objects as go
+import random
 
 st.set_page_config(page_title="Pre-Calc Cartoon Lab", page_icon="📈", layout="wide")
 
@@ -106,27 +107,84 @@ with tabs[4]:
     st.caption("For f(x)=x², as x approaches 2, f(x) approaches 4.")
 
 with tabs[5]:
-    st.subheader("🧠 Checkpoint Challenge")
-    questions = [
-        ("A function is like…", ["A number machine", "A triangle only", "A type of graph paper"], 0, "It maps an input to exactly one output."),
-        ("What does slope tell you?", ["The line's steepness and direction", "The graph's color", "The x-intercept only"], 0, "Slope measures vertical change per horizontal change."),
-        ("SOH in SOH-CAH-TOA means…", ["Sine = Opposite / Hypotenuse", "Sine = Adjacent / Hypotenuse", "Slope = Output / Height"], 0, "SOH is the sine ratio."),
-        ("What does y = x² make?", ["A parabola", "A straight line", "A circle"], 0, "A quadratic graph is a parabola."),
-        ("A limit describes…", ["A value a function approaches", "Only the largest number", "The length of a side"], 0, "Limits describe nearby behavior.")
-    ]
-    score = 0
-    with st.form("quiz"):
-        answers = []
-        for i,(q,opts,correct,why) in enumerate(questions):
-            answers.append(st.radio(f"{i+1}. {q}", opts, key=f"q{i}"))
-        submitted = st.form_submit_button("Check my answers 🎉")
+    st.subheader("🧠 Level-Up Challenge")
+    st.write("Choose a level, answer a fresh randomized set, and build your pre-calculus skills!")
+
+    question_bank = {
+        "🌱 Level 1 — Starter": [
+            ("If f(x) = 2x + 3, what is f(4)?", ["11", "8", "14", "5"], "11", "Substitute 4: 2(4) + 3 = 11."),
+            ("What is the slope of y = 5x - 2?", ["5", "-2", "2", "-5"], "5", "In y = mx + b, the slope is m."),
+            ("What is the y-intercept of y = 3x + 7?", ["7", "3", "-7", "0"], "7", "The y-intercept is the constant term b."),
+            ("Which graph is a quadratic?", ["y = x²", "y = 4x", "y = 8", "y = x + 1"], "y = x²", "A degree-2 function makes a parabola."),
+            ("What is sin(30°)?", ["0.5", "1", "0", "√3/2"], "0.5", "The special-angle value sin(30°) is 1/2."),
+            ("If x = -2, what is x²?", ["4", "-4", "-2", "2"], "4", "Squaring a negative gives a positive: (-2)² = 4."),
+            ("A function assigns each input…", ["exactly one output", "two outputs", "no output ever", "a random output"], "exactly one output", "Each allowed input has exactly one output.")
+        ],
+        "🚀 Level 2 — Builder": [
+            ("If f(x) = x² - 4, what is f(3)?", ["5", "13", "1", "-5"], "5", "f(3) = 3² - 4 = 9 - 4 = 5."),
+            ("A line passes through (1, 3) and (3, 7). What is its slope?", ["2", "4", "1/2", "-2"], "2", "Slope = (7 - 3) / (3 - 1) = 4/2 = 2."),
+            ("Solve 2x - 5 = 9.", ["7", "2", "14", "-7"], "7", "Add 5 to get 2x = 14, then divide by 2."),
+            ("What is the period of y = sin(x) in radians?", ["2π", "π", "π/2", "4π"], "2π", "The basic sine function repeats every 2π."),
+            ("Factor x² - 9.", ["(x - 3)(x + 3)", "(x - 9)(x + 1)", "(x - 3)²", "(x + 9)(x - 1)"], "(x - 3)(x + 3)", "This is a difference of squares: a² - b² = (a-b)(a+b)."),
+            ("If g(x) = 3x, what is g⁻¹(x)?", ["x/3", "3/x", "x - 3", "3x"], "x/3", "Reverse multiplication by 3 using division by 3."),
+            ("What is the vertex x-coordinate of y = (x - 4)² + 1?", ["4", "-4", "1", "0"], "4", "Vertex form y = (x-h)² + k has vertex (h,k).")
+        ],
+        "🏆 Level 3 — Challenger": [
+            ("Solve x² - 5x + 6 = 0.", ["x = 2 or x = 3", "x = -2 or -3", "x = 1 or 6", "x = -1 or 6"], "x = 2 or x = 3", "Factor: (x - 2)(x - 3) = 0."),
+            ("What is the amplitude of y = -4cos(2x) + 1?", ["4", "2", "1", "-4"], "4", "Amplitude is the absolute value of the coefficient: |-4| = 4."),
+            ("If f(x) = 2x + 1 and g(x) = x², what is f(g(3))?", ["19", "49", "7", "37"], "19", "First g(3) = 9, then f(9) = 2(9) + 1 = 19."),
+            ("Evaluate lim(x→2) (x² + 3x).", ["10", "7", "4", "13"], "10", "This polynomial is continuous, so substitute 2: 4 + 6 = 10."),
+            ("What are the zeros of x² - 4x?", ["0 and 4", "0 and -4", "2 and 2", "-2 and 2"], "0 and 4", "Factor x(x - 4) = 0."),
+            ("For y = 2sin(3x), what is the period?", ["2π/3", "3π", "2π", "π/3"], "2π/3", "For sin(bx), period = 2π/|b|."),
+            ("If f(x) = x³, what is f⁻¹(x)?", ["∛x", "x²", "1/x³", "3x"], "∛x", "Undo cubing by taking the cube root.")
+        ]
+    }
+
+    level = st.selectbox("Choose your level", list(question_bank.keys()), key="quiz_level")
+    count = st.slider("Questions in this round", 3, 7, 5, key="quiz_count")
+    refresh = st.button("🎲 Generate a new question set", key="new_quiz_set")
+
+    if ("quiz_set" not in st.session_state
+            or st.session_state.get("quiz_set_level") != level
+            or refresh):
+        st.session_state.quiz_set = random.sample(question_bank[level], k=min(count, len(question_bank[level])))
+        st.session_state.quiz_set_level = level
+        st.session_state.pop("quiz_submitted", None)
+
+    selected_questions = st.session_state.quiz_set
+    with st.form("level_quiz"):
+        chosen = []
+        for i, (question, options, correct, explanation) in enumerate(selected_questions):
+            shuffled_options = st.session_state.get(f"quiz_options_{level}_{i}")
+            if shuffled_options is None or refresh:
+                shuffled_options = options.copy()
+                random.shuffle(shuffled_options)
+                st.session_state[f"quiz_options_{level}_{i}"] = shuffled_options
+            chosen.append(st.radio(f"{i + 1}. {question}", shuffled_options, key=f"level_answer_{i}"))
+        submitted = st.form_submit_button("Check my level 🎉")
+
     if submitted:
-        for answer, (q,opts,correct,why) in zip(answers,questions):
-            if answer == opts[correct]:
-                score += 1
-        st.success(f"You got {score} / {len(questions)}!")
-        for i,(q,opts,correct,why) in enumerate(questions):
-            st.write(("✅ " if answers[i] == opts[correct] else "💡 ") + why)
+        score = sum(answer == q[2] for answer, q in zip(chosen, selected_questions))
+        st.session_state.quiz_submitted = True
+        st.session_state.quiz_score = score
+        st.session_state.quiz_answers = chosen
+
+    if st.session_state.get("quiz_submitted"):
+        score = st.session_state.quiz_score
+        st.success(f"🏅 You scored {score} / {len(selected_questions)}")
+        st.progress(score / len(selected_questions))
+        for i, (question, options, correct, explanation) in enumerate(selected_questions):
+            answer = st.session_state.quiz_answers[i]
+            if answer == correct:
+                st.write(f"✅ **{i + 1}. Correct!** {explanation}")
+            else:
+                st.write(f"💡 **{i + 1}. Correct answer: {correct}.** {explanation}")
+        if score == len(selected_questions):
+            st.balloons()
+        elif score >= len(selected_questions) * 0.6:
+            st.info("Nice work! Try another randomized round or move up a level.")
+        else:
+            st.info("Keep practicing! Review the explanations, then generate a fresh round.")
 
 st.divider()
 st.markdown("### ⭐ Big picture")
