@@ -33,3 +33,6 @@ Run `node tests/missions.test.cjs` for randomized generation checks.
 
 ## Four galaxies / 43 games
 The six original worlds plus 15 derivative, 13 integral and 9 advanced BC worlds each offer three procedural challenges (129 total per full journey). Galaxy entry worlds are accessible independently, with sequential progression within each galaxy. Calculus uses selectable answer planets, with graphs for selected limit, tangent, curvature and area questions. New guardians are temporary vector badges until original detailed artwork is supplied. Time Warp, hints, Guide Laser, restart and permanent rewards carry over. Run `node tests/calculus.test.cjs` to check generation.
+
+## Universe map draft
+The home page shows four clickable galaxies with one orbiting moon per world. Gold-ringed moons are completed, bright outlined moons are started, and muted moons are unexplored. Galaxy pages retain sequential world unlocking; all four galaxy entry points remain available. Started worlds are persisted independently of solved missions, and older saves infer exploration from existing solved missions. No score or collection data is reset.
